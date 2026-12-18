@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useLayoutEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute';
 import { useAppDispatch, useAppSelector } from './hooks/useRedux';
 import { initializeSession } from './store/slices/authSlice';
@@ -42,6 +42,14 @@ function HomeRoute() {
 export default function App() {
   const dispatch = useAppDispatch();
   const initialized = useAppSelector((state) => state.auth.initialized);
+  const { pathname } = useLocation();
+
+  // Links near the bottom of the landing page should open the start of each form.
+  useLayoutEffect(() => {
+    if (['/register', '/login', '/forgot-password'].includes(pathname)) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [pathname]);
 
   useEffect(() => {
     dispatch(initializeSession());

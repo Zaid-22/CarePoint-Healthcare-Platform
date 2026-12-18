@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks/useRedux';
 import { register as registerUser, clearError } from '../../store/slices/authSlice';
 import type { RegisterRequest, SpecialtyDto, ApiResponse } from '../../types';
@@ -18,7 +18,11 @@ export default function RegisterPage() {
   const [selectedSpecialties, setSelectedSpecialties] = useState<string[]>([]);
   const [loadingSpecialties, setLoadingSpecialties] = useState(false);
 
-  const { register, handleSubmit, watch, formState: { errors } } = useForm<RegisterRequest>();
+  const [params] = useSearchParams();
+  const role = params.get('role');
+  const { register, handleSubmit, watch, formState: { errors } } = useForm<RegisterRequest>({
+    defaultValues: role === 'Doctor' || role === 'Patient' ? { role } : {},
+  });
 
   const selectedRole = watch('role');
   const password = watch('password');
