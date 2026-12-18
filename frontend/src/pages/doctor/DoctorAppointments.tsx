@@ -1,7 +1,8 @@
+import PortalHeader from '../../components/common/PortalHeader';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import api from '../../api/client';
 import type { AppointmentDto, MedicalRecordDto, ApiResponse } from '../../types';
-import { FileTextIcon } from '../../components/common/Icons';
+import { FileTextIcon, XIcon } from '../../components/common/Icons';
 import PaginationControls from '../../components/common/PaginationControls';
 import MedicalDocumentsPanel from '../../components/common/MedicalDocumentsPanel';
 import DoctorPrescriptionPanel from '../../components/medical/DoctorPrescriptionPanel';
@@ -109,12 +110,7 @@ export default function DoctorAppointments() {
 
   return (
     <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
-      <div>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 700 }}>
-          Patient Consultations
-        </h1>
-        <p style={{ color: 'var(--text-secondary)' }}>Review requests, inspect patient history, and issue medical records & prescriptions.</p>
-      </div>
+      <PortalHeader title="Patient consultations" description="Review requests, check patient history and record each visit." />
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         {loading ? (
@@ -127,7 +123,7 @@ export default function DoctorAppointments() {
           appointments.map((app) => {
             const st = statusMap[app.status] || { label: 'Unknown', badge: 'badge-stone' };
             return (
-              <div key={app.id} className="card" style={{ padding: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div key={app.id} className="card" style={{ padding: 24, display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                     <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 700 }}>
@@ -137,8 +133,8 @@ export default function DoctorAppointments() {
                   </div>
 
                   <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginTop: 8 }}>
-                    📅 {new Date(app.appointmentDate).toLocaleDateString()} • ⏰ {app.startTime} - {app.endTime}
-                    {app.clinicName && ` • 🏥 ${app.clinicName}`}
+                    {new Date(app.appointmentDate).toLocaleDateString()} · {app.startTime} - {app.endTime}
+                    {app.clinicName && ` · ${app.clinicName}`}
                   </div>
 
                   {app.notes && (
@@ -148,7 +144,7 @@ export default function DoctorAppointments() {
                   )}
                 </div>
 
-                <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
                   <button
                     className="btn btn-ghost"
                     onClick={() => openHistoryModal(app)}
@@ -220,7 +216,7 @@ export default function DoctorAppointments() {
                   ? `Clinical Documents: ${selectedApp.patientName}`
                   : `Medical History: ${selectedApp.patientName}`}
               </h2>
-              <button className="btn btn-ghost" aria-label="Close consultation dialog" onClick={closeModal}>✕</button>
+              <button className="btn btn-ghost" aria-label="Close consultation dialog" onClick={closeModal}><XIcon /></button>
             </div>
 
             {activeModal === 'record' ? (
@@ -259,7 +255,7 @@ export default function DoctorAppointments() {
                           Diagnosis: {rec.diagnosis}
                         </span>
                         <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-                          📅 {new Date(rec.appointmentDate || rec.createdAt).toLocaleDateString()}
+                          {new Date(rec.appointmentDate || rec.createdAt).toLocaleDateString()}
                         </span>
                       </div>
 

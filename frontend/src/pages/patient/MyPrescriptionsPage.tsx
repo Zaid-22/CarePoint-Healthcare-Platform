@@ -1,3 +1,4 @@
+import PortalHeader from '../../components/common/PortalHeader';
 import { useEffect, useState } from 'react';
 import api from '../../api/client';
 import type { PrescriptionDto, ApiResponse } from '../../types';
@@ -47,31 +48,10 @@ export default function MyPrescriptionsPage() {
 
   return (
     <div className="page-enter" style={{ maxWidth: 960, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 32 }}>
-      {/* Header Banner */}
-      <div className="card" style={{ padding: 32, display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'linear-gradient(135deg, #ffffff 0%, var(--accent-light) 100%)' }}>
-        <div>
-          <span className="badge badge-teal" style={{ marginBottom: 8 }}>Digital Pharmacy</span>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2.25rem', fontWeight: 700 }}>
-            My Prescriptions
-          </h1>
-          <p style={{ color: 'var(--text-secondary)', marginTop: 4 }}>
-            View electronic prescriptions, dosages, and pharmacy instructions issued by your doctors.
-          </p>
-        </div>
-
-        <div style={{
-          width: 64, height: 64, borderRadius: 16,
-          background: 'var(--accent)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          color: 'white',
-          boxShadow: 'var(--shadow-md)'
-        }}>
-          <PillIcon size={32} color="white" />
-        </div>
-      </div>
+      <PortalHeader title="My prescriptions" description="Review medications, dosages and instructions from your doctors." />
 
       {/* Filter & Search Bar */}
-      <div className="card" style={{ padding: 20, display: 'flex', alignItems: 'center', gap: 16 }}>
+      <div className="card portal-search">
         <div style={{ position: 'relative', flex: 1 }}>
           <div style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }}>
             <SearchIcon size={18} />

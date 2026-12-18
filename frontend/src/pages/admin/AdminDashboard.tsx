@@ -1,7 +1,8 @@
+import PortalHeader, { DashboardMetrics } from '../../components/common/PortalHeader';
 import { useCallback, useEffect, useState } from 'react';
 import api from '../../api/client';
 import type { DoctorDto, DoctorAdminSummaryDto, ClinicDto, ApiResponse } from '../../types';
-import doctorPortrait from '../../assets/doctor_portrait.png';
+import doctorPortrait from '../../assets/default-avatar.svg';
 import { BuildingIcon, DoctorIcon, CheckIcon, ClockIcon, CheckCircleIcon, XCircleIcon } from '../../components/common/Icons';
 import PaginationControls from '../../components/common/PaginationControls';
 import ApiImage from '../../components/common/ApiImage';
@@ -110,17 +111,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
-      <div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
-          <span className="badge badge-amber">Admin Portal</span>
-        </div>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '1.875rem', fontWeight: 700 }}>
-          Practitioner Approvals & Overview
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', marginTop: 4 }}>
-          Review doctor registrations, verify clinical credentials, and grant system access.
-        </p>
-      </div>
+      <PortalHeader title="Doctor approvals" description="Review registration requests, verify credentials and assign clinics." />
 
       {actionSuccess && (
         <div style={{ padding: '12px 16px', background: 'var(--color-teal-100)', color: 'var(--color-teal-800)', borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.9375rem' }}>
@@ -134,64 +125,12 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* Metrics Row */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 20 }}>
-        <div className="card glass-card" style={{ padding: '24px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '3px solid var(--text-primary)' }}>
-          <div>
-            <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Total Registered
-            </div>
-            <div style={{ fontSize: '2rem', fontWeight: 800, fontFamily: 'var(--font-display)', marginTop: 6, color: 'var(--text-primary)' }}>
-              {summary.totalRegistered}
-            </div>
-          </div>
-          <div style={{ width: 44, height: 44, borderRadius: 12, background: 'var(--bg-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <DoctorIcon size={22} color="var(--text-primary)" />
-          </div>
-        </div>
-
-        <div className="card glass-card" style={{ padding: '24px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '3px solid #f59e0b', background: 'linear-gradient(180deg, rgba(254,243,199,0.25) 0%, var(--bg-surface) 100%)' }}>
-          <div>
-            <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#b45309', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Pending Review
-            </div>
-            <div style={{ fontSize: '2rem', fontWeight: 800, fontFamily: 'var(--font-display)', marginTop: 6, color: '#d97706' }}>
-              {summary.pendingCount}
-            </div>
-          </div>
-          <div style={{ width: 44, height: 44, borderRadius: 12, background: '#fef3c7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <ClockIcon size={22} color="#b45309" />
-          </div>
-        </div>
-
-        <div className="card glass-card" style={{ padding: '24px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '3px solid var(--accent)', background: 'linear-gradient(180deg, var(--color-teal-50) 0%, var(--bg-surface) 100%)' }}>
-          <div>
-            <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--color-teal-800)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Approved Doctors
-            </div>
-            <div style={{ fontSize: '2rem', fontWeight: 800, fontFamily: 'var(--font-display)', marginTop: 6, color: 'var(--accent)' }}>
-              {summary.approvedCount}
-            </div>
-          </div>
-          <div style={{ width: 44, height: 44, borderRadius: 12, background: 'var(--color-teal-100)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <CheckCircleIcon size={22} color="var(--accent)" />
-          </div>
-        </div>
-
-        <div className="card glass-card" style={{ padding: '24px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '3px solid var(--color-rose-600)', background: 'linear-gradient(180deg, var(--color-rose-50) 0%, var(--bg-surface) 100%)' }}>
-          <div>
-            <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--color-rose-700)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Rejected
-            </div>
-            <div style={{ fontSize: '2rem', fontWeight: 800, fontFamily: 'var(--font-display)', marginTop: 6, color: 'var(--color-rose-600)' }}>
-              {summary.rejectedCount}
-            </div>
-          </div>
-          <div style={{ width: 44, height: 44, borderRadius: 12, background: 'var(--color-rose-100)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <XCircleIcon size={22} color="var(--color-rose-600)" />
-          </div>
-        </div>
-      </div>
+      <DashboardMetrics metrics={[
+        { label: 'Registered doctors', count: summary.totalRegistered, icon: <DoctorIcon />, tone: 'slate' },
+        { label: 'Pending review', count: summary.pendingCount, icon: <ClockIcon />, tone: 'amber' },
+        { label: 'Approved', count: summary.approvedCount, icon: <CheckCircleIcon /> },
+        { label: 'Rejected', count: summary.rejectedCount, icon: <XCircleIcon />, tone: 'rose' },
+      ]} />
 
       {/* Doctors List Card */}
       <div className="card" style={{ padding: 24 }}>
@@ -200,7 +139,7 @@ export default function AdminDashboard() {
             Doctor Applications ({totalCount})
           </h2>
 
-          <div style={{ display: 'flex', gap: 8 }}>
+          <div className="portal-filters">
             {(['all', 'pending', 'approved', 'rejected'] as const).map((f) => (
               <button
                 key={f}
@@ -240,11 +179,11 @@ export default function AdminDashboard() {
                     border: '1px solid var(--border-default)',
                     display: 'flex',
                     justifyContent: 'space-between',
-                    alignItems: 'center',
+                    alignItems: 'center', flexWrap: 'wrap',
                     gap: 16
                   }}
                 >
-                  <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+                  <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap', minWidth: 0 }}>
                     <ApiImage
                       source={doc.profilePictureUrl}
                       fallback={doctorPortrait}
@@ -254,7 +193,7 @@ export default function AdminDashboard() {
                     />
 
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
                         <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.125rem', fontWeight: 700 }}>
                           Dr. {doc.firstName} {doc.lastName}
                         </h3>
@@ -262,7 +201,7 @@ export default function AdminDashboard() {
                       </div>
 
                       <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: 2 }}>
-                        ✉️ {doc.email} • 📞 {doc.phoneNumber || 'No phone'} • Fee: {doc.consultationFee} JOD
+                        {doc.email} · {doc.phoneNumber || 'No phone'} · {doc.consultationFee} JOD
                       </div>
 
                       <div style={{ marginTop: 8, padding: '10px 12px', background: 'var(--bg-subtle)', borderRadius: 'var(--radius-sm)', fontSize: '0.8125rem' }}>
@@ -278,7 +217,7 @@ export default function AdminDashboard() {
                         )}
                       </div>
 
-                      <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
                         {doc.specialties && doc.specialties.length > 0 ? (
                           doc.specialties.map((s) => (
                             <span key={s.id} className="badge badge-teal" style={{ fontSize: '0.75rem' }}>{s.name}</span>
@@ -290,7 +229,7 @@ export default function AdminDashboard() {
 
                       <details style={{ marginTop: 12 }}>
                         <summary style={{ cursor: 'pointer', color: 'var(--accent)', fontSize: '0.8125rem', fontWeight: 600 }}>
-                          <BuildingIcon size={14} /> Manage clinic locations
+                          <BuildingIcon size={14} style={{ display: 'inline-block', verticalAlign: 'middle' }} /> Manage clinic locations
                         </summary>
                         <div style={{ display: 'grid', gap: 8, marginTop: 10, maxWidth: 360 }}>
                           <label className="form-group">
@@ -329,7 +268,7 @@ export default function AdminDashboard() {
                   </div>
 
                   {/* Actions */}
-                  <div style={{ display: 'flex', gap: 8 }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                     {doc.approvalStatus !== 1 && (
                       <button
                         className="btn btn-primary"

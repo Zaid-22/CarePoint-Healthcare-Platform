@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../../api/client';
-import AdminPageHeader from '../../components/admin/AdminPageHeader';
+import PortalHeader from '../../components/common/PortalHeader';
 import PaginationControls from '../../components/common/PaginationControls';
 import { SearchIcon, ShieldIcon } from '../../components/common/Icons';
 import { useAppSelector } from '../../hooks/useRedux';
@@ -69,7 +69,7 @@ export default function AdminUsersPage() {
 
   return (
     <div className="page-enter admin-page-stack">
-      <AdminPageHeader
+      <PortalHeader
         eyebrow="Access control"
         title="User Accounts"
         description="Search every account, review assigned roles, and suspend access without deleting clinical history."

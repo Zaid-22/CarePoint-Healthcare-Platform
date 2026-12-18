@@ -1,8 +1,9 @@
+import PortalHeader, { DashboardMetrics } from '../../components/common/PortalHeader';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../api/client';
 import type { AppointmentDto, AppointmentSummaryDto, NotificationDto, PatientDto, ApiResponse } from '../../types';
-import { CalendarIcon, ClockIcon } from '../../components/common/Icons';
+import { CalendarIcon, ClockIcon, BellIcon, PlusIcon } from '../../components/common/Icons';
 
 export default function PatientDashboard() {
   const [appointments, setAppointments] = useState<AppointmentDto[]>([]);
@@ -41,75 +42,19 @@ export default function PatientDashboard() {
 
   return (
     <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
-      {/* Header Banner */}
-      <div className="card" style={{ padding: 32, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 20, background: 'linear-gradient(135deg, #ffffff 0%, var(--accent-light) 100%)' }}>
-        <div>
-          <span className="badge badge-teal" style={{ marginBottom: 8 }}>Patient Portal</span>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2.25rem', fontWeight: 700 }}>
-            {profile?.firstName ? `Welcome back, ${profile.firstName} ${profile.lastName}` : 'Health Overview'}
-          </h1>
-          <p style={{ color: 'var(--text-secondary)', marginTop: 4 }}>Manage appointments, consultations, and personal health metrics.</p>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <div style={{
-            width: 52,
-            height: 52,
-            borderRadius: '50%',
-            background: 'var(--accent)',
-            color: 'white',
-            fontWeight: 700,
-            fontSize: '1.125rem',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 4px 14px rgba(13, 148, 136, 0.3)',
-            border: '2px solid white',
-            flexShrink: 0
-          }}>
-            {profile?.firstName && profile?.lastName ? `${profile.firstName[0]}${profile.lastName[0]}` : 'P'}
-          </div>
-
-          <Link to="/find-doctors" className="btn btn-primary glow-btn" style={{ padding: '12px 24px' }}>
-            + Book Appointment
-          </Link>
-        </div>
-      </div>
-
-      {/* Quick stats */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 20 }}>
-        <div className="card" style={{ padding: 24 }}>
-          <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-            Upcoming Visits
-          </span>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.25rem', fontWeight: 700, marginTop: 8 }}>
-            {summary.upcomingCount}
-          </div>
-        </div>
-
-        <div className="card" style={{ padding: 24 }}>
-          <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-            Total Appointments
-          </span>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.25rem', fontWeight: 700, marginTop: 8 }}>
-            {summary.totalCount}
-          </div>
-        </div>
-
-        <div className="card" style={{ padding: 24 }}>
-          <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-            Notifications
-          </span>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.25rem', fontWeight: 700, marginTop: 8 }}>
-            {notifications.filter((n) => !n.isRead).length}
-          </div>
-        </div>
-      </div>
-
-      {/* Content grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 28 }}>
+      <PortalHeader
+        title={profile?.firstName ? 'Welcome back, ' + profile.firstName : 'Your health overview'}
+        description="Check your next visit and catch up on recent updates."
+        action={<Link to="/find-doctors" className="btn btn-primary"><PlusIcon size={18} /> Book appointment</Link>}
+      />
+      <DashboardMetrics metrics={[
+        { label: 'Upcoming visits', count: summary.upcomingCount, icon: <CalendarIcon /> },
+        { label: 'Total appointments', count: summary.totalCount, icon: <ClockIcon />, tone: 'slate' },
+        { label: 'Unread notifications', count: notifications.filter(n => !n.isRead).length, icon: <BellIcon />, tone: 'amber' },
+      ]} />
+      <div className="portal-columns">
         {/* Next Appointment Card */}
-        <div className="card" style={{ padding: 28 }}>
+        <div className="card">
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, marginBottom: 20 }}>
             Upcoming Appointments
           </h2>
@@ -133,13 +78,13 @@ export default function PatientDashboard() {
                     borderRadius: 'var(--radius-md)',
                     border: '1px solid var(--border-default)',
                     display: 'flex',
-                    justifyContent: 'space-between',
+                    justifyContent: 'space-between', flexWrap: 'wrap', gap: 12,
                     alignItems: 'center',
                   }}
                 >
                   <div>
                     <div style={{ fontWeight: 600, fontSize: '1rem' }}>{app.doctorName}</div>
-                    <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginTop: 2, display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginTop: 2, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                         <CalendarIcon size={14} color="var(--accent)" />
                         {new Date(app.appointmentDate).toLocaleDateString()}
@@ -160,7 +105,7 @@ export default function PatientDashboard() {
         </div>
 
         {/* Notifications Sidebar */}
-        <div className="card" style={{ padding: 28 }}>
+        <div className="card">
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, marginBottom: 20 }}>
             Recent Activity
           </h2>

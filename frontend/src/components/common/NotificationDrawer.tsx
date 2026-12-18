@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../../api/client';
 import type { NotificationDto, ApiResponse } from '../../types';
-import { CheckIcon, BellIcon } from './Icons';
+import { CheckIcon, BellIcon, XIcon } from './Icons';
 
 export default function NotificationDrawer() {
   const [notifications, setNotifications] = useState<NotificationDto[]>([]);
@@ -38,7 +38,7 @@ export default function NotificationDrawer() {
   };
 
   return (
-    <div style={{ position: 'relative' }}>
+    <div style={{ position: 'relative' }} onKeyDown={event => { if (event.key === 'Escape') setOpen(false); }}>
       {/* Bell Button */}
       <button
         type="button"
@@ -56,7 +56,7 @@ export default function NotificationDrawer() {
           background: open ? 'var(--bg-subtle)' : 'transparent',
           transition: 'all 150ms ease',
         }}
-        title="Notifications"
+        title="Notifications" aria-label="Notifications" aria-expanded={open}
       >
         <BellIcon size={20} color="var(--text-primary)" />
         {unreadCount > 0 && (
@@ -89,12 +89,7 @@ export default function NotificationDrawer() {
             style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 900 }}
             onClick={() => setOpen(false)}
           />
-          <div className="card page-enter" style={{
-            position: 'absolute',
-            top: 46,
-            left: 0,
-            width: 340,
-            maxHeight: 480,
+          <div className="card page-enter notifications-panel" style={{
             overflowY: 'auto',
             zIndex: 999,
             padding: 20,
@@ -108,10 +103,10 @@ export default function NotificationDrawer() {
               </div>
               <button
                 type="button"
-                onClick={() => setOpen(false)}
+                onClick={() => setOpen(false)} aria-label="Close notifications"
                 style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1rem', color: 'var(--text-secondary)' }}
               >
-                ✕
+                <XIcon />
               </button>
             </div>
 

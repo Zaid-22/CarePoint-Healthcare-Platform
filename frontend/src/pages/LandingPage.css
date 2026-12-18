@@ -1,26 +1,10 @@
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url('../assets/dm-sans.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: Lora;
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url('../assets/lora-italic.woff2') format('woff2');
-}
-
 .cp {
-  --ink: #102e41;
-  --body: #486174;
-  --teal: #007f76;
+  --ink: var(--text-primary);
+  --body: var(--text-secondary);
+  --teal: var(--accent);
   --bright: #85e0cf;
-  --mist: #eafaf7;
-  --line: #dce9e8;
+  --mist: var(--color-teal-50);
+  --line: var(--border-default);
   --bar: 82px;
   background: white;
   color: var(--ink);
@@ -53,15 +37,6 @@
 }
 
 .cp-bar { height: var(--bar); }
-.cp-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 1.65rem;
-  font-weight: 800;
-  letter-spacing: -.055em;
-}
-.cp-brand svg { width: 39px; color: var(--teal); }
 .cp-header nav, .cp-account, .cp-actions { display: flex; align-items: center; gap: clamp(22px, 2.5vw, 40px); }
 .cp-header nav, .cp-account { font-size: .955rem; font-weight: 600; }
 .cp-header nav a { position: relative; }
@@ -268,7 +243,7 @@
   gap: 5%;
   padding-block: 68px;
 }
-.cp-directory .cp-brand svg { color: var(--bright); }
+.cp-directory .cp-brand img { background: white; padding: 3px; border-radius: 12px; }
 .cp-directory p { color: #c1d6dd; max-width: 31ch; margin: 12px 0 24px; }
 .cp-directory .cp-button { background: var(--bright); color: var(--ink); font-size: .96rem; min-height: 46px; padding-inline: 22px; }
 .cp-directory .cp-button:hover { background: white; }
@@ -292,8 +267,8 @@
 
 @media (max-width: 1050px) {
   .cp { --bar: 72px; }
-  .cp-brand { font-size: 1.45rem; }
-  .cp-brand svg { width: 34px; }
+  .cp .cp-brand { font-size: 1.45rem; }
+  .cp .cp-brand img { width: 34px; }
   .cp-header nav, .cp-account { gap: 18px; font-size: .9rem; }
   .cp-bar { gap: 16px; }
   .cp-account .cp-button { padding-inline: 17px; }
@@ -384,8 +359,8 @@
 
 @media (max-width: 540px) {
   .cp-bar { gap: 10px; }
-  .cp-brand { font-size: 1.3rem; gap: 6px; }
-  .cp-brand svg { width: 31px; }
+  .cp .cp-brand { font-size: 1.3rem; gap: 6px; }
+  .cp .cp-brand img { width: 31px; }
   .cp-account > a:first-child { display: none; }
   .cp-header nav a.cp-mobile-login { display: block; }
   .cp-account .cp-button { min-height: 40px; font-size: .87rem; padding-inline: 14px; gap: 6px; }

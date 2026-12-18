@@ -1,3 +1,4 @@
+import PortalHeader from '../../components/common/PortalHeader';
 import { useEffect, useState } from 'react';
 import api from '../../api/client';
 import type { MedicalRecordDto, ApiResponse } from '../../types';
@@ -46,31 +47,10 @@ export default function MedicalHistoryPage() {
 
   return (
     <div className="page-enter" style={{ maxWidth: 960, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 32 }}>
-      {/* Header Banner */}
-      <div className="card" style={{ padding: 32, display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'linear-gradient(135deg, #ffffff 0%, var(--accent-light) 100%)' }}>
-        <div>
-          <span className="badge badge-teal" style={{ marginBottom: 8 }}>Patient Medical Profile</span>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2.25rem', fontWeight: 700 }}>
-            Medical History
-          </h1>
-          <p style={{ color: 'var(--text-secondary)', marginTop: 4 }}>
-            Review past clinical diagnoses, treatment plans, and notes from your consultations.
-          </p>
-        </div>
-
-        <div style={{
-          width: 64, height: 64, borderRadius: 16,
-          background: 'var(--color-teal-800)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          color: 'white',
-          boxShadow: 'var(--shadow-md)'
-        }}>
-          <FileTextIcon size={32} color="white" />
-        </div>
-      </div>
+      <PortalHeader title="Medical history" description="Review diagnoses, treatment plans and notes from past visits." />
 
       {/* Filter & Search Bar */}
-      <div className="card" style={{ padding: 20, display: 'flex', alignItems: 'center', gap: 16 }}>
+      <div className="card portal-search">
         <div style={{ position: 'relative', flex: 1 }}>
           <div style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }}>
             <SearchIcon size={18} />

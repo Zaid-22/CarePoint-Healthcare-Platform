@@ -1,7 +1,8 @@
+import { ProfileHeader } from '../../components/common/PortalHeader';
 import { useEffect, useState } from 'react';
 import api from '../../api/client';
 import type { DoctorDto, SpecialtyDto, DoctorAvailabilityDto, UpdateDoctorRequest, ApiResponse } from '../../types';
-import doctorPortrait from '../../assets/doctor_portrait.png';
+import doctorPortrait from '../../assets/default-avatar.svg';
 import { DoctorIcon, CheckIcon, MailIcon, ActivityIcon, UserIcon, ClockIcon, FolderIcon, EyeIcon, CheckCircleIcon, XCircleIcon, XIcon, PlusIcon } from '../../components/common/Icons';
 import ApiImage from '../../components/common/ApiImage';
 
@@ -235,101 +236,12 @@ export default function DoctorProfilePage() {
   return (
     <div className="page-enter" style={{ maxWidth: 1040, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 32 }}>
       {/* Premium Hero Banner */}
-      <div className="hero-mesh-bg card" style={{
-        padding: '36px 40px',
-        background: 'linear-gradient(135deg, var(--color-teal-950) 0%, var(--color-teal-900) 60%, #064e4b 100%)',
-        color: 'white',
-        borderRadius: 'var(--radius-xl)',
-        boxShadow: '0 20px 40px -15px rgba(2, 15, 14, 0.4)',
-      }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 24 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-            <div style={{ position: 'relative' }}>
-              <ApiImage
-                source={profilePictureUrl}
-                fallback={doctorPortrait}
-                authenticated
-                alt="Doctor Avatar"
-                style={{
-                  width: 100,
-                  height: 100,
-                  borderRadius: 99,
-                  objectFit: 'cover',
-                  border: '3.5px solid rgba(255, 255, 255, 0.3)',
-                  boxShadow: '0 10px 25px rgba(0, 0, 0, 0.3)',
-                }}
-              />
-              <div style={{
-                position: 'absolute',
-                bottom: 4,
-                right: 4,
-                width: 18,
-                height: 18,
-                borderRadius: 99,
-                background: '#10b981',
-                border: '3px solid var(--color-teal-950)',
-              }} />
-            </div>
-
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-                {statusBadge}
-                <span style={{ fontSize: '0.8125rem', color: 'rgba(255, 255, 255, 0.75)', display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <MailIcon size={14} color="var(--color-teal-200)" /> {profile?.email}
-                </span>
-              </div>
-              <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2.25rem', fontWeight: 700, color: 'white', margin: 0, lineHeight: 1.2 }}>
-                {profile?.firstName ? `Dr. ${profile.firstName} ${profile.lastName}` : 'Practitioner Profile'}
-              </h1>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
-                {selectedSpecialtiesList.length > 0 ? (
-                  selectedSpecialtiesList.map((s) => (
-                    <span key={s.id} style={{
-                      padding: '3px 10px',
-                      borderRadius: 99,
-                      background: 'rgba(255, 255, 255, 0.12)',
-                      backdropFilter: 'blur(8px)',
-                      color: 'var(--color-teal-200)',
-                      fontSize: '0.78125rem',
-                      fontWeight: 500,
-                      border: '1px solid rgba(255, 255, 255, 0.15)',
-                    }}>
-                      {s.name}
-                    </span>
-                  ))
-                ) : (
-                  <span style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '0.875rem' }}>No specialties selected</span>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Quick Metrics Bar */}
-          <div style={{
-            display: 'flex',
-            gap: 20,
-            background: 'rgba(255, 255, 255, 0.08)',
-            backdropFilter: 'blur(16px)',
-            padding: '16px 24px',
-            borderRadius: 'var(--radius-lg)',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
-          }}>
-            <div>
-              <div style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.7)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Consultation Fee</div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--color-teal-200)' }}>
-                ${consultationFee || '0'}
-              </div>
-            </div>
-            <div style={{ width: 1, height: 36, background: 'rgba(255, 255, 255, 0.18)' }} />
-            <div>
-              <div style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.7)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Specialties</div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'white' }}>
-                {selectedSpecialtyIds.length}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <ProfileHeader avatar={<ApiImage source={profilePictureUrl} fallback={doctorPortrait} authenticated alt="" />}
+        name={profile?.firstName ? 'Dr. ' + [profile.firstName, profile.lastName].join(' ') : 'Doctor profile'}
+        badge={statusBadge} details={[['Consultation fee', (consultationFee || 0) + ' JOD'], ['Specialties', selectedSpecialtyIds.length]]}>
+        <span><MailIcon size={16} /> {profile?.email}</span>
+        <span>{selectedSpecialtiesList.map(s => s.name).join(', ') || 'No specialties selected'}</span>
+      </ProfileHeader>
 
       {/* Success / Error Banners */}
       {successMsg && (
@@ -345,7 +257,7 @@ export default function DoctorProfilePage() {
       )}
 
       {/* Navigation Tabs */}
-      <div style={{ display: 'flex', gap: 12, borderBottom: '1px solid var(--border-default)', paddingBottom: 12, overflowX: 'auto' }}>
+      <div className="portal-filters">
         <button
           type="button"
           className={`btn ${activeTab === 'practice' ? 'btn-primary' : 'btn-ghost'}`}
@@ -392,7 +304,7 @@ export default function DoctorProfilePage() {
       <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
         {/* Practice Details Tab */}
         {activeTab === 'practice' && (
-          <div className="card glass-card" style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 24 }}>
+          <div className="card" style={{ padding: 'clamp(18px, 3vw, 32px)', display: 'flex', flexDirection: 'column', gap: 24 }}>
             <div>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>
                 Practice & Clinical Information
@@ -431,7 +343,7 @@ export default function DoctorProfilePage() {
               )}
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
+            <div className="portal-form-grid">
               <div className="form-group">
                 <label className="form-label">Consultation Fee (JOD)</label>
                 <input
@@ -488,7 +400,7 @@ export default function DoctorProfilePage() {
 
         {/* Specialties Tab */}
         {activeTab === 'specialties' && (
-          <div className="card glass-card" style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 24 }}>
+          <div className="card" style={{ padding: 'clamp(18px, 3vw, 32px)', display: 'flex', flexDirection: 'column', gap: 24 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
               <div>
                 <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>
@@ -588,7 +500,7 @@ export default function DoctorProfilePage() {
         {activeTab === 'schedule' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
             {/* Add Shift Form */}
-            <div className="card glass-card" style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 20 }}>
+            <div className="card" style={{ padding: 'clamp(18px, 3vw, 32px)', display: 'flex', flexDirection: 'column', gap: 20 }}>
               <div>
                 <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>
                   Configure Working Shift Hours
@@ -662,7 +574,7 @@ export default function DoctorProfilePage() {
             </div>
 
             {/* Active Schedules List */}
-            <div className="card glass-card" style={{ padding: 32 }}>
+            <div className="card" style={{ padding: 32 }}>
               <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.125rem', fontWeight: 700, marginBottom: 16 }}>
                 Active Consultation Schedules ({availabilities.length})
               </h3>
@@ -674,7 +586,7 @@ export default function DoctorProfilePage() {
                   <p style={{ fontSize: '0.8125rem', marginTop: 4 }}>Add a shift above so patients can book appointments with you.</p>
                 </div>
               ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: 16 }}>
                   {availabilities.map((slot) => {
                     const dayName = DAYS_OF_WEEK.find((d) => d.value === slot.dayOfWeek)?.label || `Day ${slot.dayOfWeek}`;
                     return (
@@ -720,7 +632,7 @@ export default function DoctorProfilePage() {
 
         {/* Photo & Branding Tab */}
         {activeTab === 'avatar' && (
-          <div className="card glass-card" style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 24 }}>
+          <div className="card" style={{ padding: 'clamp(18px, 3vw, 32px)', display: 'flex', flexDirection: 'column', gap: 24 }}>
             <div>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>
                 Profile Photo & Branding
@@ -751,7 +663,7 @@ export default function DoctorProfilePage() {
                   <label className="form-label">Upload New Photo</label>
                   <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
                     <label
-                      className="btn btn-primary glow-btn"
+                      className="btn btn-primary"
                       style={{ cursor: uploadingAvatar ? 'wait' : 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8, opacity: uploadingAvatar ? 0.65 : 1 }}
                     >
                       <FolderIcon size={18} /> {uploadingAvatar ? 'Uploading...' : 'Select Image File'}
@@ -809,7 +721,7 @@ export default function DoctorProfilePage() {
 
         {/* Live Patient Card Preview Tab */}
         {activeTab === 'preview' && (
-          <div className="card glass-card" style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 20 }}>
+          <div className="card" style={{ padding: 'clamp(18px, 3vw, 32px)', display: 'flex', flexDirection: 'column', gap: 20 }}>
             <div>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>
                 Live Patient View Preview
@@ -820,7 +732,7 @@ export default function DoctorProfilePage() {
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'center', padding: '20px 0' }}>
-              <div className="card glass-card-hover" style={{
+              <div className="card" style={{
                 width: '100%',
                 maxWidth: 480,
                 padding: 24,
@@ -860,7 +772,7 @@ export default function DoctorProfilePage() {
                       {consultationFee || 0} JOD
                     </div>
                   </div>
-                  <button type="button" className="btn btn-primary glow-btn" style={{ padding: '8px 18px', fontSize: '0.875rem' }}>
+                  <button type="button" className="btn btn-primary" style={{ padding: '8px 18px', fontSize: '0.875rem' }}>
                     Book Appointment
                   </button>
                 </div>
@@ -873,7 +785,7 @@ export default function DoctorProfilePage() {
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
           <button
             type="submit"
-            className="btn btn-primary glow-btn"
+            className="btn btn-primary"
             disabled={saving}
             style={{ padding: '12px 36px', fontSize: '1rem', fontWeight: 600 }}
           >

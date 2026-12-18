@@ -1,8 +1,9 @@
+import PortalHeader, { DashboardMetrics } from '../../components/common/PortalHeader';
 import { useEffect, useState } from 'react';
 import api from '../../api/client';
 import type { AppointmentDto, AppointmentSummaryDto, DoctorDto, ApiResponse } from '../../types';
-import doctorPortrait from '../../assets/doctor_portrait.png';
-import { ClockIcon } from '../../components/common/Icons';
+import doctorPortrait from '../../assets/default-avatar.svg';
+import { CalendarIcon, ClockIcon, HourglassIcon } from '../../components/common/Icons';
 import ApiImage from '../../components/common/ApiImage';
 import { getClinicDateString } from '../../utils/clinicTime';
 
@@ -42,53 +43,16 @@ export default function DoctorDashboard() {
 
   return (
     <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
-      {/* Header Banner */}
-      <div className="card" style={{ padding: 32, display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'linear-gradient(135deg, #ffffff 0%, var(--accent-light) 100%)' }}>
-        <div>
-          <span className="badge badge-amber" style={{ marginBottom: 8 }}>Doctor Portal</span>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2.25rem', fontWeight: 700 }}>
-            {profile?.firstName ? `Welcome back, Dr. ${profile.firstName} ${profile.lastName}` : 'Practitioner Overview'}
-          </h1>
-          <p style={{ color: 'var(--text-secondary)', marginTop: 4 }}>Manage patient schedules and clinical consultations efficiently.</p>
-        </div>
-        <ApiImage
-          source={profile?.profilePictureUrl}
-          fallback={doctorPortrait}
-          authenticated
-          alt="Doctor Avatar"
-          style={{ width: 80, height: 80, borderRadius: 99, objectFit: 'cover', border: '3px solid var(--accent)', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-        />
-      </div>
-
-      {/* Metrics */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 20 }}>
-        <div className="card" style={{ padding: 24 }}>
-          <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
-            Today's Patients
-          </span>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.25rem', fontWeight: 700, marginTop: 8 }}>
-            {summary.todayCount}
-          </div>
-        </div>
-
-        <div className="card" style={{ padding: 24 }}>
-          <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
-            Pending Confirmations
-          </span>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.25rem', fontWeight: 700, marginTop: 8, color: 'var(--color-amber-500)' }}>
-            {summary.pendingCount}
-          </div>
-        </div>
-
-        <div className="card" style={{ padding: 24 }}>
-          <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
-            Total Consultations
-          </span>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.25rem', fontWeight: 700, marginTop: 8 }}>
-            {summary.totalCount}
-          </div>
-        </div>
-      </div>
+      <PortalHeader
+        title={profile?.firstName ? 'Welcome back, Dr. ' + profile.lastName : 'Your practice'}
+        description="Review today’s schedule and pending appointment requests."
+        action={profile?.profilePictureUrl && <ApiImage source={profile.profilePictureUrl} fallback={doctorPortrait} authenticated alt="" />}
+      />
+      <DashboardMetrics metrics={[
+        { label: 'Today’s appointments', count: summary.todayCount, icon: <CalendarIcon /> },
+        { label: 'Pending requests', count: summary.pendingCount, icon: <HourglassIcon />, tone: 'amber' },
+        { label: 'Total appointments', count: summary.totalCount, icon: <ClockIcon />, tone: 'slate' },
+      ]} />
 
       {/* Today's Schedule */}
       <div className="card" style={{ padding: 28 }}>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../../api/client';
-import AdminPageHeader from '../../components/admin/AdminPageHeader';
+import PortalHeader from '../../components/common/PortalHeader';
 import PaginationControls from '../../components/common/PaginationControls';
 import { CalendarIcon } from '../../components/common/Icons';
 import type { ApiResponse, AppointmentDto } from '../../types';
@@ -77,7 +77,7 @@ export default function AdminAppointmentsPage() {
 
   return (
     <div className="page-enter admin-page-stack">
-      <AdminPageHeader
+      <PortalHeader
         eyebrow="Scheduling oversight"
         title="Appointment Operations"
         description="Review clinic-wide scheduling and apply only valid status transitions when operational intervention is required."

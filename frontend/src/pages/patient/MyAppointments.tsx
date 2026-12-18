@@ -1,3 +1,4 @@
+import PortalHeader from '../../components/common/PortalHeader';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import api from '../../api/client';
 import type {
@@ -189,12 +190,7 @@ export default function MyAppointments() {
 
   return (
     <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
-      <div>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 700 }}>
-          My Appointments
-        </h1>
-        <p style={{ color: 'var(--text-secondary)' }}>Track and manage your upcoming and past medical visits.</p>
-      </div>
+      <PortalHeader title="My appointments" description="Manage upcoming visits and review past appointments." />
 
       {successMessage && (
         <div className="alert" style={{ color: 'var(--color-teal-800)', background: 'var(--color-teal-50)', borderColor: 'var(--color-teal-200)' }}>

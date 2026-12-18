@@ -1,3 +1,5 @@
+import { XIcon } from '../../components/common/Icons';
+import PortalHeader from '../../components/common/PortalHeader';
 import { useEffect, useRef, useState } from 'react';
 import api from '../../api/client';
 import type { PublicDoctorDto, SpecialtyDto, AvailableSlotDto, ApiResponse } from '../../types';
@@ -24,6 +26,12 @@ export default function FindDoctors() {
   const [skip, setSkip] = useState(0);
   const [totalCount, setTotalCount] = useState(0);
   const [loadingSlots, setLoadingSlots] = useState(false);
+  const bookingPanel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!selectedDoctor) return;
+    bookingPanel.current?.focus({ preventScroll: true });
+    bookingPanel.current?.scrollIntoView({ block: 'nearest' });
+  }, [selectedDoctor]);
   const slotRequest = useRef<AbortController | null>(null);
   const slotRequestGuard = useRef(createLatestRequestGuard());
 
@@ -136,23 +144,16 @@ export default function FindDoctors() {
 
   return (
     <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
-      <div>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 700 }}>
-          Find a Specialist
-        </h1>
-        <p style={{ color: 'var(--text-secondary)' }}>Browse top verified doctors and book your consultation.</p>
-      </div>
+      <PortalHeader title="Find a doctor" description="Choose a specialty, compare fees and view available times." />
 
       {/* Filter bar */}
       <div className="card" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
           <div>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.125rem', fontWeight: 700 }}>
-              Clinical Specialty Filters
+              Specialty
             </h2>
-            <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-              Filter verified doctors by their specialized medical practice domain.
-            </p>
+
           </div>
 
           {selectedSpecialty && (
@@ -204,7 +205,7 @@ export default function FindDoctors() {
       </div>
 
       {/* Doctor list & slot drawer grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: selectedDoctor ? '1fr 1fr' : '1fr', gap: 28 }}>
+      <div className="portal-booking">
         {/* Doctor Cards */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {loading ? (
@@ -219,7 +220,7 @@ export default function FindDoctors() {
                 key={doc.id}
                 className="card"
                 style={{
-                  padding: 24,
+                  padding: 24, flexWrap: 'wrap', gap: 16,
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
@@ -239,7 +240,7 @@ export default function FindDoctors() {
                     <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>
                       Dr. {doc.firstName} {doc.lastName}
                     </h3>
-                  <div style={{ display: 'flex', gap: 6, margin: '6px 0 10px' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, margin: '6px 0 10px' }}>
                     {doc.specialties?.map((s) => (
                       <span key={s.id} className="badge badge-teal">{s.name}</span>
                     ))}
@@ -278,17 +279,17 @@ export default function FindDoctors() {
 
         {/* Slot booking drawer */}
         {selectedDoctor && (
-          <div className="card" style={{ padding: 28, position: 'sticky', top: 24 }}>
+          <div className="card booking-panel" ref={bookingPanel} tabIndex={-1} role="region" aria-label="Book an appointment">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>
                 Schedule with Dr. {selectedDoctor.lastName}
               </h2>
-              <button className="btn btn-ghost" aria-label="Close booking panel" onClick={closeBookingPanel}>✕</button>
+              <button className="btn btn-ghost" aria-label="Close booking panel" onClick={closeBookingPanel}><XIcon /></button>
             </div>
 
             {bookingSuccess && (
               <div style={{ padding: 12, background: 'var(--color-teal-50)', color: 'var(--color-teal-800)', borderRadius: 'var(--radius-md)', marginBottom: 16 }}>
-                ✅ Appointment request submitted successfully!
+                Appointment request sent.
               </div>
             )}
             {bookingError && (
@@ -316,9 +317,9 @@ export default function FindDoctors() {
             </div>
 
             <div className="form-group" style={{ marginBottom: 20 }}>
-              <label className="form-label">Select Date</label>
+              <label className="form-label" htmlFor="visit-date">Select date</label>
               <input
-                type="date"
+                id="visit-date" type="date"
                 className="form-input"
                 value={selectedDate}
                 min={getClinicDateString()}

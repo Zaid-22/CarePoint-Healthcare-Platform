@@ -1,3 +1,4 @@
+import PortalHeader from '../../components/common/PortalHeader';
 import { useEffect, useState } from 'react';
 import api from '../../api/client';
 import type { SpecialtyDto, ApiResponse } from '../../types';
@@ -102,26 +103,8 @@ export default function AdminSpecialtiesPage() {
 
   return (
     <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
-      {/* Header */}
-      <div className="card" style={{ padding: 32, display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'linear-gradient(135deg, #ffffff 0%, var(--color-teal-50) 100%)' }}>
-        <div>
-          <span className="badge badge-teal" style={{ marginBottom: 8 }}>System Management</span>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2.25rem', fontWeight: 700 }}>
-            Clinical Specialties
-          </h1>
-          <p style={{ color: 'var(--text-secondary)', marginTop: 4 }}>
-            Configure and manage clinical categories available for practitioner onboarding and patient filters.
-          </p>
-        </div>
-
-        <button
-          className="btn btn-primary"
-          onClick={handleOpenAddModal}
-          style={{ padding: '12px 20px', gap: 8 }}
-        >
-          <PlusIcon size={18} /> Add Specialty
-        </button>
-      </div>
+      <PortalHeader title="Clinical specialties" description="Manage the specialties available to doctors and patients."
+        action={<button className="btn btn-primary" onClick={handleOpenAddModal}><PlusIcon size={18} /> Add specialty</button>} />
 
       {/* Filter and Content Card */}
       <div className="card" style={{ padding: 28 }}>
@@ -130,7 +113,7 @@ export default function AdminSpecialtiesPage() {
             Configured Specialties ({filteredSpecialties.length})
           </h2>
 
-          <div style={{ position: 'relative', width: 280 }}>
+          <div style={{ position: 'relative', width: 280, maxWidth: '100%' }}>
             <input
               className="form-input"
               type="text"
@@ -154,7 +137,7 @@ export default function AdminSpecialtiesPage() {
             <p style={{ fontSize: '0.875rem', marginTop: 4 }}>Try adjusting your search query or click "Add Specialty" to create one.</p>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 20 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: 20 }}>
             {filteredSpecialties.map((spec) => (
               <div
                 key={spec.id}

@@ -10,10 +10,7 @@ const navItems = [
 export default function DoctorLayout() {
   return (
     <PortalLayout
-      brand="CarePoint Doctor"
       roleLabel="Doctor"
-      tone="doctor"
-      brandIcon={DoctorIcon}
       navItems={navItems}
     />
   );

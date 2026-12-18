@@ -1,7 +1,8 @@
+import { ProfileHeader } from '../../components/common/PortalHeader';
 import { useEffect, useState } from 'react';
 import api from '../../api/client';
 import type { PatientDto, UpdatePatientDto, ApiResponse } from '../../types';
-import { UserIcon, PhoneIcon, MailIcon, ShieldIcon, CheckIcon, EditIcon } from '../../components/common/Icons';
+import { UserIcon, PhoneIcon, MailIcon, ShieldIcon, CheckIcon } from '../../components/common/Icons';
 
 export default function PatientProfilePage() {
   const [profile, setProfile] = useState<PatientDto | null>(null);
@@ -96,86 +97,12 @@ export default function PatientProfilePage() {
   return (
     <div className="page-enter" style={{ maxWidth: 960, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 28 }}>
       {/* Top Banner Hero */}
-      <div className="hero-mesh-bg card" style={{
-        padding: '36px 40px',
-        background: 'linear-gradient(135deg, var(--color-teal-950) 0%, var(--color-teal-900) 50%, #0d4f49 100%)',
-        color: 'white',
-        borderRadius: 'var(--radius-xl)',
-        boxShadow: '0 20px 40px -15px rgba(2, 15, 14, 0.4)',
-        position: 'relative',
-      }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 24 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-            {/* Patient Avatar Badge */}
-            <div style={{
-              width: 84,
-              height: 84,
-              borderRadius: 99,
-              background: 'linear-gradient(135deg, var(--color-teal-400) 0%, var(--accent) 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '2rem',
-              fontWeight: 700,
-              color: 'white',
-              boxShadow: '0 8px 24px rgba(46, 196, 182, 0.35)',
-              border: '3px solid rgba(255, 255, 255, 0.2)',
-            }}>
-              {initials}
-            </div>
-
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
-                <span className="badge" style={{ background: 'rgba(46, 196, 182, 0.2)', color: 'var(--color-teal-200)', border: '1px solid rgba(46, 196, 182, 0.4)' }}>
-                  Patient Account
-                </span>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.8125rem', color: 'rgba(255, 255, 255, 0.8)' }}>
-                  <div className="pulse-dot" /> Active Member
-                </span>
-              </div>
-              <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2.25rem', fontWeight: 700, color: 'white', margin: 0, lineHeight: 1.2 }}>
-                {profile?.firstName ? `${profile.firstName} ${profile.lastName}` : 'Patient Profile'}
-              </h1>
-              <p style={{ color: 'rgba(255, 255, 255, 0.75)', marginTop: 6, fontSize: '0.9375rem', display: 'flex', alignItems: 'center', gap: 16 }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <MailIcon size={16} color="var(--color-teal-200)" /> {profile?.email}
-                </span>
-                {phoneNumber && (
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                    <PhoneIcon size={16} color="var(--color-teal-200)" /> {phoneNumber}
-                  </span>
-                )}
-              </p>
-            </div>
-          </div>
-
-          {/* Quick Blood Type & ID Card */}
-          <div style={{
-            background: 'rgba(255, 255, 255, 0.1)',
-            backdropFilter: 'blur(12px)',
-            border: '1px solid rgba(255, 255, 255, 0.18)',
-            padding: '16px 24px',
-            borderRadius: 'var(--radius-lg)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 20,
-          }}>
-            <div>
-              <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'rgba(255, 255, 255, 0.7)' }}>Blood Type</div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--color-teal-200)' }}>
-                {bloodType || 'N/A'}
-              </div>
-            </div>
-            <div style={{ width: 1, height: 36, background: 'rgba(255, 255, 255, 0.2)' }} />
-            <div>
-              <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'rgba(255, 255, 255, 0.7)' }}>Gender</div>
-              <div style={{ fontSize: '1rem', fontWeight: 600, color: 'white' }}>
-                {gender || 'Not specified'}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <ProfileHeader avatar={initials} name={profile?.firstName ? [profile.firstName, profile.lastName].join(' ') : 'Patient profile'}
+        badge={<span className="badge badge-teal">Patient account</span>}
+        details={[['Blood type', bloodType || 'N/A'], ['Gender', gender || 'Not specified']]}>
+        <span><MailIcon size={16} /> {profile?.email}</span>
+        {phoneNumber && <span><PhoneIcon size={16} /> {phoneNumber}</span>}
+      </ProfileHeader>
 
       {/* Notifications */}
       {successMsg && (
@@ -191,7 +118,7 @@ export default function PatientProfilePage() {
       )}
 
       {/* Navigation Tabs */}
-      <div style={{ display: 'flex', gap: 12, borderBottom: '1px solid var(--border-default)', paddingBottom: 12 }}>
+      <div className="portal-filters">
         <button
           type="button"
           className={`btn ${activeTab === 'info' ? 'btn-primary' : 'btn-ghost'}`}
@@ -230,7 +157,7 @@ export default function PatientProfilePage() {
       {/* Main Content Area */}
       <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
         {activeTab === 'info' && (
-          <div className="card glass-card" style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 24 }}>
+          <div className="card" style={{ padding: 'clamp(18px, 3vw, 32px)', display: 'flex', flexDirection: 'column', gap: 24 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>
@@ -240,12 +167,9 @@ export default function PatientProfilePage() {
                   Update your contact details, demographics, and clinical preferences.
                 </p>
               </div>
-              <span className="badge badge-stone" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <EditIcon size={14} /> Editable Profile
-              </span>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
+            <div className="portal-form-grid">
               <div className="form-group">
                 <label className="form-label">First Name</label>
                 <input className="form-input" type="text" value={profile?.firstName || ''} disabled style={{ background: 'var(--bg-subtle)', opacity: 0.8 }} />
@@ -256,7 +180,7 @@ export default function PatientProfilePage() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
+            <div className="portal-form-grid">
               <div className="form-group">
                 <label className="form-label">Date of Birth</label>
                 <input
@@ -282,7 +206,7 @@ export default function PatientProfilePage() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
+            <div className="portal-form-grid">
               <div className="form-group">
                 <label className="form-label">Blood Type</label>
                 <select
@@ -328,7 +252,7 @@ export default function PatientProfilePage() {
         )}
 
         {activeTab === 'emergency' && (
-          <div className="card glass-card" style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 20 }}>
+          <div className="card" style={{ padding: 'clamp(18px, 3vw, 32px)', display: 'flex', flexDirection: 'column', gap: 20 }}>
             <div>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>
                 Emergency Contact Details
@@ -355,7 +279,7 @@ export default function PatientProfilePage() {
         )}
 
         {activeTab === 'security' && (
-          <div className="card glass-card" style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 20 }}>
+          <div className="card" style={{ padding: 'clamp(18px, 3vw, 32px)', display: 'flex', flexDirection: 'column', gap: 20 }}>
             <div>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>
                 Security & Authentication
@@ -391,7 +315,7 @@ export default function PatientProfilePage() {
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
           <button
             type="submit"
-            className="btn btn-primary glow-btn"
+            className="btn btn-primary"
             disabled={saving}
             style={{ padding: '12px 32px', fontSize: '1rem', fontWeight: 600 }}
           >

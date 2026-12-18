@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../../api/client';
-import AdminPageHeader from '../../components/admin/AdminPageHeader';
+import PortalHeader from '../../components/common/PortalHeader';
 import { BuildingIcon, CheckIcon, PlusIcon, SearchIcon } from '../../components/common/Icons';
 import type { ApiResponse, ClinicDto } from '../../types';
 
@@ -113,7 +113,7 @@ export default function AdminClinicsPage() {
 
   return (
     <div className="page-enter admin-page-stack">
-      <AdminPageHeader
+      <PortalHeader
         eyebrow="Care locations"
         title="Clinic Management"
         description="Maintain the active clinic directory used by doctor profiles and patient discovery."

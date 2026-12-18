@@ -1,3 +1,4 @@
+import { Brand } from '../components/common/Brand';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -52,18 +53,6 @@ const questions = [
   ['How do I join CarePoint as a doctor?', 'Register as a doctor and provide your specialty and license details. Once your application is approved, you can manage your schedule and patient visits.'],
 ];
 
-function Brand() {
-  return (
-    <a href="#home" className="cp-brand" aria-label="CarePoint home">
-      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path fill="currentColor" d="M12.5 6a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v6.5H34a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-6.5V34a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5v-6.5H6a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5h6.5Z" />
-        <path fill="white" d="M20 27.8C17.8 26 11.5 22 11.5 17.4a4.7 4.7 0 0 1 8.5-2.8 4.7 4.7 0 0 1 8.5 2.8C28.5 22 22.2 26 20 27.8Z" />
-      </svg>
-      CarePoint
-    </a>
-  );
-}
-
 function GetStarted() {
   return <Link className="cp-button" to="/register?role=Patient">Get started <ArrowRightIcon aria-hidden="true" size={20} /></Link>;
 }
@@ -110,7 +99,7 @@ function Header() {
       if ((event.target as Element).closest('a')) setOpen(false);
     }}>
       <div className="cp-wrap cp-bar">
-        <Brand />
+        <Brand home="#home" />
         <button className="cp-toggle" ref={menu} aria-expanded={open} aria-controls="cp-navigation"
           aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
           {open ? <XIcon /> : <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 6h18M3 12h18M3 18h18" /></svg>}
@@ -176,7 +165,7 @@ function Walkthrough() {
         </div>
         <div className="cp-demo" aria-hidden="true">
           <div className="cp-preview" key={index}>
-            <div className="cp-preview-label"><ActivityIcon /> CarePoint</div>
+            <div className="cp-preview-label"><img src="/favicon.svg" width="24" height="24" alt="" /> CarePoint</div>
             <strong>{step.preview}</strong>
             {step.rows.map(([Icon, label]) => (
               <div className="cp-preview-row" key={label}><Icon size={22} />{label}<CheckIcon /></div>
@@ -247,7 +236,7 @@ export default function LandingPage() {
         <div className="cp-wrap">
           <div className="cp-directory">
             <div>
-              <Brand />
+              <Brand home="#home" />
               <p>One place for patients and doctors to manage care between visits.</p>
               <GetStarted />
             </div>

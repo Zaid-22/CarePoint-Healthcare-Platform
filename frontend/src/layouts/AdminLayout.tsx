@@ -4,7 +4,6 @@ import {
   DashboardIcon,
   PillIcon,
   ShieldIcon,
-  ShieldLockIcon,
   UserIcon,
 } from '../components/common/Icons';
 import PortalLayout from './PortalLayout';
@@ -21,10 +20,7 @@ const navItems = [
 export default function AdminLayout() {
   return (
     <PortalLayout
-      brand="CarePoint Admin"
       roleLabel="Administrator"
-      tone="admin"
-      brandIcon={ShieldLockIcon}
       navItems={navItems}
     />
   );

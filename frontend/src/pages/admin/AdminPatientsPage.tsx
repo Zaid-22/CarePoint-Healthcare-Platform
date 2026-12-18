@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../../api/client';
-import AdminPageHeader from '../../components/admin/AdminPageHeader';
+import PortalHeader from '../../components/common/PortalHeader';
 import PaginationControls from '../../components/common/PaginationControls';
 import { SearchIcon, UserIcon } from '../../components/common/Icons';
 import type { ApiResponse, PatientDto } from '../../types';
@@ -38,7 +38,7 @@ export default function AdminPatientsPage() {
 
   return (
     <div className="page-enter admin-page-stack">
-      <AdminPageHeader
+      <PortalHeader
         eyebrow="Patient operations"
         title="Patient Directory"
         description="Locate patient profiles and verify contact and emergency details while clinical records remain protected in their dedicated workflows."
